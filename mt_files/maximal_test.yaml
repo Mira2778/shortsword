@@ -1,0 +1,87 @@
+name: "Maximal Test"
+version: 1.0
+extensions:
+- Alchemy
+- Commerce
+- Crime
+- Crafting
+- Enchantment
+- Forgiveness
+- Healing
+- Marriage
+- Monarchy
+- Sickness
+- Stealth
+- Teleportation
+- Theft
+- Undead
+- Violence
+locations:
+- Village : village # 0-4
+- Camp : camp # 1-2 
+- Castle : castle # 1-4 
+- Cave : cave # 1-2 
+- Chapel : chapel # 1-3
+- Market : market # 1-4
+- Laboratory : laboratory # 1-2
+- Workshop : workshop # 1-2
+- Crossroads : crossroads # 2-4 paths
+- Forest : forest # 0-4
+- Graveyard : graveyard # 0-2
+- Jail : jail # 1
+# Cave   = Forest  = Camp
+#   ||       ||
+#  Lab     X-road  = Jail
+#            ||
+# Market = Village = Workshop
+#   ||       ||
+# Castle   Chapel  = Graveyard
+paths:
+- [Crossroads, Forest]
+- [Crossroads, Jail]
+- [Crossroads, Village]
+- [Village, Workshop]
+- [Village, Chapel]
+- [Village, Market]
+- [Chapel, Graveyard]
+- [Market, Castle]
+- [Forest, Camp]
+- [Forest, Cave]
+- [Cave, Laboratory]
+characters:
+  Bandit : bandit
+  Cleric : cleric
+  Knight : knight
+  Merchant : merchant
+  Noble : noble
+  Peasant : peasant
+  Sorcerer : sorcerer
+initial:
+- [left, Bandit, Sword]
+- [right, Bandit, TeleportPotion]
+- [left, Cleric, Crown]
+- [left, Merchant, HealPotion]
+- [right, Merchant, Sword]
+- [right, Noble, Coin]
+- [left, Peasant, Ore]
+- [left, Sorcerer, CursePotion]
+goals:
+- [Bandit, rich, Bandit]
+- [Bandit, lawless]
+- [Cleric, obliged, Peasant]
+- [Cleric, liked, Cleric]
+- [Knight, lawful]
+- [Knight, ruling, Noble]
+- [Merchant, rich, Merchant]
+- [Merchant, ruling, Merchant]
+- [Noble, ruling, Noble]
+- [Noble, wed, Noble, Merchant]
+- [Peasant, liked, Peasant]
+- [Peasant, unharmed, Cleric]
+- [Sorcerer, avenged, Bandit]
+- [Sorcerer, disliked, Sorcerer]
+- [at, Bandit, Graveyard]
+- [ruling, Merchant]
+- [obliged, Peasant]
+- [at, Noble, Graveyard]
+- [at, Sorcerer, Jail]

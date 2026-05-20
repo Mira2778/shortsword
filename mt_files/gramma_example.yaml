@@ -1,0 +1,41 @@
+# This problem imitates Save Gramma loosely, embracing MicroTales elements 
+# over a precise functional match (e.g., we make the Camp a camp, which
+# brings the Stealth extension with it).
+# No relationship to Rubin-McGregor's "hollow" domain despite shadows and sprites.
+name: "Save Gramma"
+version: 1.0
+extensions:
+- Commerce    # For Coin, rich, market
+- Crime       # For lawful
+- Healing     # For HealPotion
+- Stealth     # For camp
+- Theft       # Allows take action
+- Violence    # For knight, Hurt, Sword; allows attack action
+locations:
+- Cottage : village
+- Crossroads : crossroads
+- Camp : camp
+- Market : market
+paths: # Crossroads connects all locations
+- [Crossroads, Cottage]
+- [Crossroads, Camp]
+- [Crossroads, Market]
+characters:
+  Gramma : peasant
+  Tom : peasant
+  Bandit : bandit
+  Guard : knight
+  Merchant : merchant 
+initial:
+# Characters' types put them at their canonical starting locations
+- [health, Gramma, Hurt]
+- [left, Tom, Coin]
+- [criminal, Bandit, True]
+- [left, Merchant, Sword]
+- [right, Merchant, HealPotion]
+goals:
+- [Tom, unharmed, Gramma]            # Tom wants to save Gramma
+- [Bandit, rich, Bandit]         # Bandit wants coins (other stolen goods can be cashed out at Market)
+- [Merchant, rich, Merchant]     # Merchant wants coins
+- [Guard, lawful]                  # Guard wants to kill criminals
+- [unharmed, Gramma]                 # Narrative goal: save Gramma

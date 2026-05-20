@@ -1,0 +1,32 @@
+# Test of the avenged(self) subgoal for Ghosts (and Peasant).
+# Need to remove rise to accomplish test.
+# Expected plan:
+#   raise(Necromancer, Sorcerer, Graveyard)
+#   walk(Sorcerer, Village)
+#   curse(Sorcerer, Peasant)
+#   banish(Peasant, Sorcerer)
+version: 1.0
+extensions:
+- Violence
+- Undead
+locations:
+- Village : village
+- Graveyard : graveyard
+paths:
+- [Village, Graveyard]
+characters:
+  Peasant : peasant
+  Sorcerer : sorcerer
+  Necromancer : sorcerer
+initial:
+- [health, Sorcerer, Dead]
+- [location, Sorcerer, null]
+- [relationship, Sorcerer, Peasant, Enemy]
+- [right, Peasant, BanishPotion]
+- [location, Necromancer, Graveyard]
+- [left, Necromancer, RaisePotion]
+goals:
+- [Necromancer, harmed, Peasant]
+- [Peasant, avenged, Peasant]
+- [harmed, Peasant]
+- [at, Sorcerer, null]

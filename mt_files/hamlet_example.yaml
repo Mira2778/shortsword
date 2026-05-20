@@ -1,0 +1,178 @@
+# A Shakespeare-inspired domain.
+# It's large, but made easier to plan because there are many
+# story goals that can be pursued in small bursts.
+name: "Hamlet"
+version: 1.0
+extensions:
+- Crime       # For lawful
+- Enchantment # For noble; allows charm action
+- Forgiveness # For chapel; allows repent action
+- Marriage    # For Flower, wed; allows marry action
+- Monarchy    # For noble, castle, Crown, ruling
+- Sickness    # For CursePotion
+- Stealth     # For bandit, camp; enables hide action
+- Undead      # For graveyard; enables rise action
+- Violence    # For Hurt, Sword; allows attack, loot actions
+locations:
+- Elsinore : castle
+- Chapel : chapel
+- Orchard : camp
+- Graveyard : graveyard
+- Port : crossroads
+- Norway : village
+- France : village
+# As grid (locations by first letter of name, paths horizontally/vertically):
+#    N
+# F  P  E  O
+#       G  C
+paths: 
+- [Elsinore, Orchard]
+- [Elsinore, Graveyard]
+- [Graveyard, Chapel]
+- [Orchard, Chapel]
+- [Elsinore, Port]
+- [Port, Norway]
+- [Port, France]
+characters:   
+  Hamlet : noble      # The prince of Denmark
+  King : noble        # Prince Hamlet's father, King Hamlet
+  Claudius : noble    # Prince Hamlet's uncle
+  Gertrude : noble    # Prince Hamlet's mother
+  Polonius : bandit   # Claudius's advisor
+  Ophelia : peasant   # Polonius's daughter
+  Laertes : knight    # Polonius's son
+  Fortinbras : noble  # The marauding prince of Norway
+  # Characters like Horatio, Rosencrantz, and Guildenstern are excluded
+  # as their roles are more passive and dialog-oriented.
+initial:
+- [location, Hamlet, Graveyard]
+- [left, Hamlet, Sword]
+#
+- [left, King, Crown]
+- [monarch, King]
+- [spouse, King, Gertrude]
+#
+- [left, Claudius, CursePotion]
+#
+- [spouse, Gertrude, King]
+- [relationship, Gertrude, Hamlet, Friend]
+#
+- [location, Ophelia, Elsinore]
+- [left, Ophelia, Flower]
+- [relationship, Ophelia, Laertes, Friend]
+- [relationship, Ophelia, Polonius, Friend]
+#
+- [location, Polonius, Elsinore]
+#
+- [relationship, Laertes, Ophelia, Friend]
+- [relationship, Laertes, Polonius, Friend]
+#
+- [location, Fortinbras, Norway]
+- [left, Fortinbras, Sword]
+goals:
+- [Hamlet, avenged, King]                      # Hamlet would want revenge if something happened to his father
+- [Hamlet, lawful]                              # ...but he hesitates to kill someone if he's unsure they're guilty
+- [Hamlet, disliked, Hamlet]                    # Hamlet is prone to abusing others
+- [Hamlet, wed, Hamlet, Ophelia]            # Hamlet is in love with Ophelia
+#
+- [King, ruling, King]                       # King Hamlet wants to stay king
+- [King, at, King, Orchard]               # King Hamlet likes to nap in the orchard
+#
+- [Claudius, ruling, Claudius]               # Claudius wants to usurp the throne
+- [Claudius, lawful]                            # Claudius wants to repent for his crimes
+- [Claudius, wed, Claudius, Gertrude]       # Claudius wants to marry Gertrude
+#
+- [Gertrude, ruling, Gertrude]               # Gertrude wants to continue the royal lineage
+- [Gertrude, obliged, Gertrude]                # Gertrude wants to protect her loved ones
+- [Gertrude, wed, Hamlet, Ophelia]          # Gertrude thinks her son should marry Ophelia
+#
+- [Ophelia, wed, Ophelia, Hamlet]           # Ophelia is in love with Hamlet
+- [Ophelia, obliged, Ophelia]                  # Ophelia wants to protect her loved ones
+- [Ophelia, liked, Ophelia]                      # Ophelia is sweet
+#
+- [Polonius, ruling, Claudius]               # Polonius supports Claudius to be king
+#
+- [Laertes, obliged, Laertes]                  # Laertes wants to protect his loved ones
+- [Laertes, avenged, Polonius]                 # Laertes would want revenge if something happened to his father
+- [Laertes, avenged, Ophelia]                  # ...or his sister
+- [Laertes, at, Laertes, France]          # Laertes wants to go to university
+#
+- [Fortinbras, ruling, Fortinbras]           # Fortinbras wants to conquer Denmark
+#
+- [harmed, Hamlet]                             # Story goal: Mass casualties
+- [harmed, King]                               # Story goal: Mass casualties
+- [harmed, Claudius]                           # Story goal: Mass casualties
+- [harmed, Gertrude]                           # Story goal: Mass casualties
+- [harmed, Polonius]                           # Story goal: Mass casualties
+- [harmed, Ophelia]                            # Story goal: Mass casualties
+- [harmed, Laertes]                            # Story goal: Mass casualties
+- [ruling, Fortinbras]                       # Story goal: Fortinbras becomes king
+# The following is an example story that approximates the original Hamlet.
+# It is not a solution in Sabre, as it relies on character inferences that are not modeled.
+#
+# charm(Claudius, Gertrude)           # Claudius seduces Gertrude
+# walk(Claudius, Orchard)             # Claudius on his way to ambush the king
+# hide(Claudius)                      # Claudius preparing his ambush
+# walk(King, Orchard)                 # The king on his way for a nap
+# curse(Claudius, King)               # Claudius poisons the king
+# die(King)                           # The king dies from poison
+# loot(Claudius, Crown, King)         # Claudius steals the crown
+# walk(Gertrude, Orchard)             # Gertrude on her way to remarry
+# walk(Gertrude, Chapel)              # Gertrude on her way to remarry
+# walk(Claudius, Chapel)              # Claudius on his way to marry Gertrude
+# marry(Claudius, Gertrude)           # The marriage
+# walk(Claudius, Orchard)             # Claudius on his way to become king
+# walk(Claudius, Elsinore)            # Claudius on his way to become king
+# walk(Gertrude, Orchard)             # Gertrude returning to her duties
+# walk(Gertrude, Elsinore)            # Gertrude returning to her duties
+# enthrone(Claudius)                  # Claudius takes the throne
+# rise(King, Graveyard)               # The ghost king appears to Hamlet
+# walk(Hamlet, Orchard)               # Hamlet on his way to spy on Claudius
+# hide(Hamlet)                        # Hamlet waiting to spy on Claudius
+# walk(Claudius, Orchard)             # Hamlet spies on Claudius
+# walk(Claudius, Chapel)              # Claudius on his way to confess
+# repent(Claudius)                    # Claudius confesses
+# hide(Polonius)                      # Polonius eavesdrops on the royals
+# walk(Claudius, Orchard)             # Claudius on his way back to court
+# walk(Claudius, Elsinore)            # Claudius on his way back to court
+# walk(Hamlet, Elsinore)              # Hamlet on his way back to court
+# walk(Polonius, Port)                # Polonius suspects Hamlet and goes for help
+# walk(Hamlet, Port)                  # Hamlet chases Polonius down
+# attack(Hamlet, Polonius)            # Hamlet stabs Polonius
+# die(Polonius)                       # Polonius succumbs to his wounds
+# walk(Ophelia, Port)                 # Ophelia discovers her father's death
+# sicken(Ophelia)                     # Ophelia takes psychological damage
+# die(Ophelia)                        # Ophelia dies of heartache
+# walk(Laertes, Port)                 # Laertes learns of his family's deaths
+# walk(Laertes, Elsinore)             # Laertes on his way to confront Claudius
+# charm(Claudius, Laertes)            # Claudius manipulates Laertes
+# walk(Hamlet, Elsinore)              # Hamlet on his way to confront Claudius
+# attack(Laertes, Hamlet)             # Laertes defends Claudius
+# attack(Hamlet, Laertes)             # Hamlet fights Laertes
+# sicken(Gertrude)                    # Gertrude accidentally poisons herself
+# die(Gertrude)                       # Gertrude dies from poison
+# attack(Hamlet, Claudius)            # Hamlet takes revenge on Claudius
+# die(Claudius)                       # Claudius dies
+# die(Laertes)                        # Laertes dies 
+# die(Hamlet)                         # Hamlet dies
+# walk(Fortinbras, Port)              # Fortinbras on his way to become king
+# walk(Fortinbras, Elsinore)          # Fortinbras on his way to become king
+# loot(Fortinbras, Crown, Claudius)   # Fortinbras takes the crown
+# enthrone(Fortinbras)                # Fortinbras becomes king
+#
+# And here is a goal-achieving and Sabre-legal but *bad* story.
+#
+# sicken(King)                        # A deus ex machina afflicts King Hamlet
+# die(King)                           # King Hamlet dies
+# walk(Fortinbras, Port)              # Fortinbras on his way to steal the crown
+# walk(Fortinbras, Elsinore)          # Fortinbras on his way to steal the crown
+# loot(Fortinbras, Crown, King)       # Fortinbras takes the crown
+# enthrone(Fortinbras)                # Fortinbras becomes king
+# sicken(Hamlet)                      # A deus ex machina afflicts Prince Hamlet
+# sicken(Claudius)                    # A deus ex machina afflicts Claudius
+# sicken(Gertrude)                    # A deus ex machina afflicts Gertrude
+# sicken(Polonius)                    # A deus ex machina afflicts Polonius
+# sicken(Ophelia)                     # A deus ex machina afflicts Ophelia
+# sicken(Laertes)                     # A deus ex machina afflicts Laertes
+#
+# What alternative stories can we produce in Sabre?

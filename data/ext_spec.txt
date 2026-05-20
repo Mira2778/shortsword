@@ -1,0 +1,589 @@
+~ Base ~
+	type extension : entity;
+	property ext_on(ext : extension) : boolean;
+	entity Alchemy : extension;
+	entity Commerce : extension;
+	entity Crime : extension;
+	entity Crafting : extension;
+	entity Enchantment : extension;
+	entity Forgiveness : extension;
+	entity Healing : extension;
+	entity Marriage : extension;
+	entity Monarchy : extension;
+	entity Sickness : extension;
+	entity Stealth : extension;
+	entity Teleportation : extension;
+	entity Theft : extension;
+	entity Undead : extension;
+	entity Violence : extension;
+~ Alchemy ~			ext_on(Alchemy) = True;
+~ Commerce ~		ext_on(Commerce) = True;
+~ Crime ~			ext_on(Crime) = True; // used in attack, curse, take
+~ Crafting ~		ext_on(Crafting) = True;
+~ Enchantment ~		ext_on(Enchantment) = True;
+~ Forgiveness ~		ext_on(Forgiveness) = True;
+~ Healing ~			ext_on(Healing) = True;
+~ Marriage ~		ext_on(Marriage) = True;
+~ Monarchy ~		ext_on(Monarchy) = True;
+~ Sickness ~		ext_on(Sickness) = True;
+~ Stealth ~			ext_on(Stealth) = True; // used in die, walk, can_see, cant_see
+~ Teleportation ~	ext_on(Teleportation) = True;
+~ Theft ~			ext_on(Theft) = True;
+~ Undead ~			ext_on(Undead) = True; // used in curse
+~ Violence ~		ext_on(Violence) = True;
+///// TYPES /////
+~ Base ~
+	type character : entity;
+	type peasant : character;
+	type location : entity;
+	type container : location;
+	type cave : container;
+	type crossroads : container;
+	type forest : container;
+	type village : container;
+	type relationship_status : entity;
+	type item : entity;
+
+~ Sickness or Violence ~
+	type health_status : entity;
+
+///// CHARACTER TYPES /////
+~ Commerce ~
+	type merchant : character;
+~ Crime or Violence ~
+	type knight : character;
+~ Enchantment or Monarchy ~
+	type noble : character;
+~ Enchantment or Healing or Sickness or Stealth or Teleportation or Undead ~
+	type sorcerer : character;
+~ Forgiveness or Healing or Undead ~
+	type cleric : character;
+~ Stealth or Theft ~
+	type bandit : character;
+
+///// LOCATION TYPES /////
+~ Alchemy ~ type laboratory : location;
+~ Commerce ~ type market : location;
+~ Crafting ~ type workshop : location;
+~ Crime ~ type jail : location;
+~ Forgiveness or Marriage ~ type chapel : location;
+~ Monarchy ~ type castle : location;
+~ Stealth ~ type camp : location;
+~ Undead ~ type graveyard : location;
+
+///// ITEM TYPES /////
+~ Enchantment or Healing or Sickness or Stealth or Teleportation or Undead ~
+	type potion : item;
+~ Commerce or Theft or Crafting or Crime or Theft or Violence or Monarchy ~
+	type metal : item;
+
+~ Alchemy or Marriage ~ entity Flower : item;
+~ Commerce or Theft ~ entity Coin : metal;
+~ Monarchy ~ entity Crown : metal;
+~ Crafting ~ entity Ore : metal;
+~ Crime or Theft or Violence ~ entity Sword : metal;
+~ Enchantment ~ entity CharmPotion : potion;
+~ Healing ~ entity HealPotion : potion;
+~ Sickness ~ entity CursePotion : potion;
+~ Stealth ~ entity HidePotion : potion;
+~ Teleportation ~ entity TeleportPotion : potion;
+~ Undead ~ entity BanishPotion : potion;
+         entity RaisePotion : potion;
+
+~ Base ~
+	entity Friend : relationship_status;
+	entity Enemy : relationship_status;
+~ Sickness or Violence ~
+	entity Healthy : health_status;
+	entity Hurt : health_status;
+	entity Dead : health_status;
+	entity Ghost : health_status;
+
+~ Base ~
+	property path(l1 : location, l2 : location) : boolean;
+	property walkable(l1 : location, l2 : location) : boolean;
+	property item(l : container) : item; // default ? (*see initial state defaults)
+	property left(c : character) : item; // default ? (*see initial state defaults)
+	property right(c : character) : item; // default ? (*see initial state defaults)
+	property location(c : character) : location; // see initial state defaults
+	property relationship(c1 : character, c2 : character) : relationship_status; // default ?
+	property alive(c : character) : boolean;
+	property sees(c1 : character, c2 : character) : boolean;
+	property visible(c : character) : boolean; // default True
+	forall(c : character) visible(c);
+	property criminal(c : character) : boolean; // default False
+~ Crime ~
+	property locked(l : jail) : boolean; // default False
+~ Monarchy ~
+	property monarch() : character; // default ?
+~ Marriage ~
+	property spouse(c : character) : character; // default ?
+~ Sickness or Violence~
+	property health(c : character) : health_status; // default Healthy
+	forall(c : character) health(c) = Healthy;
+
+///// Initial State Defaults /////
+// square brace regions define "selectors"
+// first instance of a type in the selector is applied
+// otherwise first instance of any location is used
+
+~ Crafting ~ forall(l : cave) item(l) = Ore;
+~ Alchemy ~  forall(l : forest) item(l) = Flower;
+~ Base~
+	forall(c : peasant) location(c) = [village, workshop];
+~ Commerce ~
+	forall(c : merchant) left(c) = Coin;
+	forall(c : merchant) location(c) = [market, crossroads];
+~ Stealth or Theft~
+	forall(c : bandit) location(c) = [camp, crossroads];
+~ Crime or Violence ~
+	forall(c : knight) left(c) = Sword;
+	forall(c : knight) location(c) = [castle, market];
+~ Enchantment or Monarchy~
+	forall(c : noble) location(c) = [castle, chapel];
+~ Forgiveness or Healing or Undead~
+	forall(c : cleric) location(c) = [chapel, graveyard];
+~ Enchantment or Healing or Sickness or Stealth or Teleportation or Undead~
+	forall(c : sorcerer) location(c) = [laboratory, graveyard];
+
+// Initial values drawn from definition file take precedence over all defaults
+
+~ Base ~
+	trigger set_can_see (c1 : character, c2 : character) {
+		precondition:
+			location(c1) == location(c2)
+	    	& (!ext_on(Stealth) | c1 == c2 | visible(c2))
+			& !sees(c1, c2);
+		effect: sees(c1, c2);
+	};
+	trigger set_cant_see (c1 : character, c2 : character) {
+		precondition:
+			(location(c1) != location(c2)
+	    	| ext_on(Stealth) & c1 != c2 & !visible(c2))
+			& sees(c1, c2);
+		effect: !sees(c1, c2);
+	};
+~ not Crime ~
+	trigger set_walkable(l1 : location, l2 : location) {
+		precondition: path(l1, l2) & !walkable(l1, l2);
+		effect: walkable(l1, l2);
+	};
+~ Crime ~
+	trigger set_walkable(l1 : location, l2 : location) {
+		precondition: !l1 : jail & !l2 : jail & path(l1, l2) & !walkable(l1, l2);
+		effect: walkable(l1, l2);
+	};
+	trigger set_walkable(l1 : jail, l2 : location) {
+		precondition: !l2 : jail & path(l1, l2) & !locked(l1) & !walkable(l1, l2);
+		effect: walkable(l1, l2);
+	};
+	trigger set_not_walkable(l1 : jail, l2 : location) {
+		precondition: !l2 : jail & path(l1, l2) & locked(l1) & walkable(l1, l2);
+		effect: !walkable(l1, l2);
+	};
+	trigger set_walkable(l1 : location, l2 : jail) {
+		precondition: !l1 : jail & path(l1, l2) & !locked(l2) & !walkable(l1, l2);
+		effect: walkable(l1, l2);
+	};
+	trigger set_not_walkable(l1 : location, l2 : jail) {
+		precondition: !l1 : jail & path(l1, l2) & locked(l2) & walkable(l1, l2);
+		effect: !walkable(l1, l2);
+	};
+	trigger set_walkable(l1 : jail, l2 : jail) {
+		precondition: path(l1, l2) & !locked(l1) & !locked(l2) & !walkable(l1, l2);
+		effect: walkable(l1, l2);
+	};
+	trigger set_not_walkable(l1 : jail, l2 : jail) {
+		precondition: path(l1, l2) & (locked(l1) | locked(l2)) & walkable(l1, l2);
+		effect: !walkable(l1, l2);
+	};
+
+~ not (Sickness or Violence) ~
+	forall(c : character) alive(c) = True;
+~ Sickness or Violence ~
+	trigger set_alive (c : character) { // if Sickness or Violence
+		precondition:
+			(health(c) == Healthy | health(c) == Hurt)
+			& !alive(c);
+		effect: alive(c);
+	};
+	trigger set_not_alive (c : character) { // if Sickness or Violence
+		precondition:
+			health(c) != Healthy & health(c) != Hurt
+			& alive(c);
+		effect: !alive(c);
+	};
+
+~ Marriage~
+	trigger part_spouses(c : character, o : character) {
+		precondition: spouse(c) == o & !alive(c);
+		effect: spouse(c) = ? & spouse(o) = ?;
+	};
+
+
+///// MACROS /////
+
+~ Base ~
+	macro holding_item(c, i) = (left(c) == i | right(c) == i);
+	macro replace_item(c, i1, i2) = if (left(c) == i1) left(c) = i2  &  if (left(c) != i1) right(c) = i2;
+	macro gain_clout(c, t) = if (relationship(t, c) == Enemy) relationship(t, c) = ?  &  if (relationship(t, c) == ?) relationship(t, c) = Friend;
+	macro lose_clout(c, t) = if (relationship(t, c) == Friend) relationship(t, c) = ?  &  if (relationship(t, c) == ?) relationship(t, c) = Enemy;
+~ Sickness or Violence ~
+	macro lose_health(t) = if (health(t) == Healthy) health(t) = Hurt & if (health(t) == Hurt) health(t) = Dead;
+
+// (worth noting that you can gain_clout with yourself through healing, and lose_clout with yourself though arrest/attack/curse)
+
+///// BASE ACTIONS /////
+
+~ Base ~
+	action drop(c : character, i : item) {
+		precondition:
+			alive(c) & holding_item(c, i) & location(c) : container;
+		effect:
+			replace_item(c, i, ?)
+			& forall(l : container) (
+				if (location(c) == l) item(l) = i // may delete an existing item
+			);
+		consenting: c;
+	};
+
+	action pickup(c : character, i : item) {
+		precondition:
+			alive(c) & holding_item(c, ?) & exists(l : container) (location(c) == l & item(l) == i);
+		effect:
+			replace_item(c, ?, i)
+			& forall(l : container) (
+				if (location(c) == l) item(l) = ?
+			);
+		consenting: c;
+	};
+
+	action give(c : character, i : item, t : character) {
+		precondition: c != t
+			& alive(c) & holding_item(c, i) & sees(c, t) 
+			& alive(t) & holding_item(t, ?) & sees(t, c);
+		effect:
+			replace_item(c, i, ?) & replace_item(t, ?, i) & gain_clout(c, t);
+		consenting: c;
+	};
+
+	action trade(c1 : character, i1 : item, c2 : character, i2 : item) {
+		precondition: c1 != c2 & i1 != i2
+			& alive(c1) & holding_item(c1, i1) & sees(c1, c2)
+			& alive(c2) & holding_item(c2, i2) & sees(c2, c1);
+		effect:
+			replace_item(c1, i1, i2) & replace_item(c2, i2, i1);
+		consenting: c1, c2;
+	};
+
+~ not (Sickness or Violence) ~
+	action walk(c : character, l : location) {
+		precondition:
+			exists(l2 : location) (location(c) == l2 & walkable(l2, l));
+		effect:
+			location(c) = l & if (ext_on(Stealth)) visible(c);
+		consenting: c;
+	};
+~ (Sickness or Violence) ~
+	action walk(c : character, l : location) {
+		precondition:
+			(health(c) == Healthy | health(c) == Ghost)
+			& exists(l2 : location) (location(c) == l2 & walkable(l2, l));
+		effect:
+			location(c) = l & if (ext_on(Stealth)) visible(c);
+		consenting: c;
+	};
+
+///// EXT ACTIONS /////
+~ Alchemy ~
+	action brew(c : character, i : potion) {
+		precondition:
+			alive(c) & holding_item(c, Flower)
+			& (c : sorcerer | location(c) : laboratory);
+		effect:
+			replace_item(c, Flower, i);
+		consenting: c;
+	}; 
+~ Commerce ~
+	action sell(c : character, i : item) {
+		precondition:
+			!c : merchant & i != Coin & alive(c) & holding_item(c, i)
+			& location(c) : market;
+		effect:
+			replace_item(c, i, Coin);
+		consenting: c;
+	};
+
+~ Crafting ~
+	action craft(c : character, i1 : metal, i2 : metal) {
+		precondition:
+			i1 != i2 & alive(c) & holding_item(c, i1) & location(c) : workshop;
+		effect:
+			replace_item(c, i1, i2);
+		consenting: c;
+	};
+
+~ Crime ~
+	action arrest(c : character, t : character, l : jail) {
+		precondition:
+			alive(c) & holding_item(c, Sword)
+			& alive(t) & sees(c, t)
+			& !(exists(l2 : jail) (locked(l2) & location(t) == l2));
+		effect:
+			location(t) = l & locked(l) & if (!criminal(t)) criminal(c)
+			& lose_clout(c, t);
+		consenting: c;
+	};
+	action jailbreak(l : jail) {
+		precondition:
+			locked(l);
+		effect:
+			!locked(l);
+	};
+	action release(c : character, l : jail) {
+		precondition:
+			alive(c) & locked(l)
+			& exists(l2 : location) (location(c) == l2 & path(l2, l));
+		effect:
+			!locked(l) & if (exists(c2 : character) (criminal(c2) & location(c2) == l)) criminal(c)
+			& forall(c2 : character) (if (location(c2) == l) (gain_clout(c, c2)));
+		consenting: c;
+	};
+
+~ Enchantment ~
+	action charm(c : character, t : character) {
+		precondition:
+			c != t
+			& alive(c) & (c : noble | holding_item(c, CharmPotion))
+			& alive(t) & sees(c, t);
+		effect:
+			if (!c : noble) (replace_item(c, CharmPotion, ?))
+			& gain_clout(c, t);
+		consenting: c;
+	};
+~ Forgiveness ~
+	action forgive(c : character, t : character) {
+		precondition:
+			c : cleric & alive(c) & alive(t) & criminal(t) & sees(c, t);
+		effect:
+			!criminal(t);
+		consenting: c;
+	};
+	action repent(c : character) {
+		precondition:
+			alive(c) & criminal(c) & location(c) : chapel;
+		effect:
+			!criminal(c);
+		consenting: c;
+	};
+~ Healing ~
+	action heal(c : character, t : character) {
+		precondition:
+			alive(c) & (c : cleric | holding_item(c, HealPotion))
+			& health(t) == Hurt & sees(c, t);
+		effect:
+			health(t) = Healthy
+			& if (!c : cleric) (replace_item(c, HealPotion, ?))
+			& gain_clout(c, t);
+		consenting: c;
+	};
+
+~ Undead ~
+	action banish(c : character, t : character) {
+		precondition:
+			alive(c) & (c : cleric | holding_item(c, BanishPotion))
+			& health(t) == Ghost & sees(c, t);
+		effect:
+			health(t) = Dead & location(t) = ?
+			& if (!c : cleric) (replace_item(c, BanishPotion, ?))
+			& lose_clout(c, t);
+		consenting: c;
+	};
+	action raise(c : character, t : character, l : graveyard) {
+		precondition:
+			alive(c) & holding_item(c, RaisePotion)
+			& health(t) == Dead & (sees(c, t) | location(c) == l);
+		effect:
+			health(t) = Ghost & location(t) = l
+			& replace_item(c, RaisePotion, ?)
+			& left(t) = ? & right(t) = ?;
+		consenting: c;
+	};
+	action rise(t : character, l : graveyard) {
+		precondition:
+			health(t) == Dead;
+		effect:
+			health(t) = Ghost & location(t) = l & left(t) = ? & right(t) = ?;
+	};
+
+~ Sickness~
+	action sicken(t : character) {
+		precondition:
+			health(t) == Healthy;
+		effect:
+			health(t) = Hurt;
+	};
+	action curse(c : character, t : character) {
+		precondition:
+			(alive(c) & holding_item(c, CursePotion) | ext_on(Undead) & health(c) == Ghost) & alive(t) & sees(c, t);
+		effect:
+			lose_health(t) & if (alive(c)) (replace_item(c, CursePotion, ?)) & lose_clout(c, t)
+			& if (ext_on(Crime) & !criminal(t)) criminal(c);
+		consenting: c;
+	};
+~ Undead and not Sickness~
+	action curse(c : character, t : character) {
+		precondition:
+			health(c) == Ghost & alive(t) & sees(c, t);
+		effect:
+			lose_health(t) & lose_clout(c, t)
+			& if (ext_on(Crime) & !criminal(t)) criminal(c);
+		consenting: c;
+	};
+
+~ Violence ~
+	action attack(c : character, t : character) {
+		precondition:
+			alive(c) & (c : knight | holding_item(c, Sword))
+			& alive(t) & sees(c, t);
+		effect:
+			lose_health(t) & lose_clout(c, t)
+			& if (ext_on(Crime) & !criminal(t)) criminal(c);
+		consenting: c;
+	};
+
+~ Marriage ~
+	action marry(c1 : character, c2 : character) {
+		precondition:
+			c1 != c2
+			& alive(c1) & sees(c1, c2) & spouse(c1) == ?
+			& alive(c2) & sees(c2, c1) & spouse(c2) == ?
+			& location(c1) : chapel & location(c2) : chapel;
+		effect:
+			spouse(c1) == c2 & spouse(c2) == c1;
+		consenting: c1, c2;
+	};
+~ Monarchy ~
+	action enthrone(c : character) {
+		precondition:
+			alive(c) & holding_item(c, Crown) & location(c) : castle;
+		effect:
+			monarch() = c;
+		consenting: c;
+	};
+~ Stealth ~
+	action hide(c : character) {
+		precondition:
+			alive(c) & (c : bandit | location(c) : camp | holding_item(c, HidePotion)) & visible(c);
+		effect:
+			!visible(c) & if (!c : bandit & !(location(c) : camp)) (replace_item(c, HidePotion, ?));
+		consenting: c;
+	};
+~ Teleportation ~
+	action teleport(c : character, l : location) {
+		precondition:
+			alive(c) & holding_item(c, TeleportPotion) & location(c) != ?;
+		effect:
+			location(c) = l & replace_item(c, TeleportPotion, ?);
+		consenting: c;
+	};
+~ Theft and not (Sickness or Violence) ~
+	action take(c : character, i : item, t : character) {
+		precondition:
+			c != t & alive(c) & (c : bandit | holding_item(c, Sword)) & holding_item(c, ?)
+			& holding_item(t, i) & alive(t) & sees(c, t);
+		effect:
+			replace_item(c, ?, i) & replace_item(t, i, ?) & lose_clout(c, t) & if (ext_on(Crime) & !criminal(t)) criminal(c);
+		consenting: c;
+	};
+~ Theft and (Sickness or Violence) ~
+	action take(c : character, i : item, t : character) {
+		precondition:
+			c != t & alive(c) & (c : bandit | health(t) == Hurt | holding_item(c, Sword)) & holding_item(c, ?)
+			& holding_item(t, i) & alive(t) & sees(c, t);
+		effect:
+			replace_item(c, ?, i) & replace_item(t, i, ?) & lose_clout(c, t) & if (ext_on(Crime) & !criminal(t)) criminal(c);
+		consenting: c;
+	};
+~ Alchemy or Marriage ~
+	action grow(l : forest) {
+		precondition:
+			item(l) == ?;
+		effect:
+			item(l) = Flower;
+	};
+
+~ Sickness or Violence ~
+	action loot(c : character, i : item, t : character) {
+		precondition:
+			alive(c) & health(t) == Dead & holding_item(c, ?) & holding_item(t, i) & sees(c, t);
+		effect:
+			replace_item(c, ?, i) & replace_item(t, i, ?);
+		consenting: c;
+	};
+	action recover(t : character) {
+		precondition:
+			health(t) == Hurt;
+		effect:
+			health(t) = Healthy;
+	};
+	action die(t : character) {
+		precondition:
+			health(t) == Hurt;
+		effect:
+			health(t) = Dead & if(ext_on(Stealth)) visible(t);
+	};
+
+///// GOALS //////
+// at, [un]harmed, ruling, and wed are either on or off
+// painfree and rich each have three states, unless Undead is used (making painfree complicated)
+// [dis]liked, obliged, and avenged have a range of 0 to |C|-1
+// lawful and lawless have a range of 0 to |C|
+// if |C|=4, becoming a Ghost without making enemies could give a character c 1 or 2 utility
+//  c can't intentionally become a ghost, but they could approve of and cooperate with another
+//  character's plan to make them a Ghost, which could be a bit weird?
+// for now I will offset the Ghostly version of avenged with a -2 so that it will generally
+//  only be favorable to someone who is already a ghost (avenged(c)-|C| might be better in the end)
+
+~ Base ~
+	function at(c : character, l : location) = if (location(c) == l) 1 else 0;
+	function at_unk(c : character) = if (location(c) == ?) 1 else 0;
+
+	function liked(c : character) = sum(o : character) (if (c != o & relationship(o, c) == Friend) 1 else 0);
+
+	function disliked(c : character) = sum(o : character) (if (c != o & relationship(o, c) == Enemy) 1 else 0);
+~ not (Sickness or Violence) ~
+	function obliged(c : character) = sum(o : character) (if (c != o & relationship(c, o) == Friend) 1 else 0);
+
+	function avenged(c : character) = sum(o : character) (if (c != o & relationship(c, o) != Enemy) 1 else 0);
+~ Sickness or Violence ~
+	function obliged(c : character) = sum(o : character) (if (c != o & relationship(c, o) == Friend & health(o) == Healthy) 1 else 0);
+
+	function avenged(c : character) = sum(o : character) (if (c != o & (relationship(c, o) != Enemy | health(o) == Dead)) 1 else 0);
+
+	function unharmed(c : character) = if (health(c) == Healthy) 1 else 0;
+	
+	function harmed(c : character) = if (health(c) != Healthy) 1 else 0;
+~ (Sickness or Violence) and not Undead ~
+	function painfree(c : character) = if (health(c) == Healthy) 2 elseif (health(c) == Hurt) 1 else 0;
+~ Undead ~
+	function painfree(c : character) = if (health(c) == Healthy) 2 elseif (health(c) == Hurt) 1 else (if (health(c) == Ghost) (avenged(c) - 2) else 0);
+
+~ Commerce or Theft ~
+	function rich(c : character) = if (left(c) == Coin & right(c) == Coin) 2 elseif (left(c) == Coin | right(c) == Coin) 1 else 0;
+
+~ Crime and not (Sickness or Violence) ~
+	function lawful() = sum(c : character) (if (!criminal(c) | criminal(c) & location(c) : jail) 1 else 0);
+	function lawless() = sum(c : character) (if (criminal(c) & !(location(c) : jail)) 1 else 0);
+
+~ Crime and (Sickness or Violence) ~
+	function lawful() = sum(c : character) (if (!criminal(c) | criminal(c) & location(c) : jail | criminal(c) & health(c) == Dead) 1 else 0);
+	function lawless() = sum(c : character) (if (criminal(c) & !(location(c) : jail) & health(c) != Dead) 1 else 0);
+
+~ Monarchy and not Marriage ~
+	function ruling(c : character) = if (monarch() == c) 2 else 0;
+~ Monarchy and Marriage ~
+	function ruling(c : character) = if (monarch() == c | exists(o : character) (monarch() == o & spouse(c) == o)) 2 else 0;
+
+~ Marriage ~
+	function wed(c : character, t : character) = if (spouse(c) == t) 2 else 0;

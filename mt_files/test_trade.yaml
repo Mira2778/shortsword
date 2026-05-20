@@ -1,0 +1,18 @@
+# Test of trade action.
+# Expected plan: trade(Peasant, Coin, Bandit, Sword), attack(Peasant, Bandit)
+version: 1.0
+extensions:
+- Theft
+- Violence
+locations:
+- Village : village
+characters:
+  Peasant : peasant
+  Bandit : bandit
+initial:
+- [right, Peasant, Coin]
+- [right, Bandit, Sword]
+goals:
+- [Bandit, rich, Bandit]
+- [Peasant, harmed, Bandit]
+- [harmed, Bandit]

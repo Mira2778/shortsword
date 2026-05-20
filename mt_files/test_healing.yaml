@@ -1,0 +1,28 @@
+# Test of the heal action.
+# Need to remove recover to accomplish test.
+# Expected plan:
+#   grow(Forest)
+#   pickup(HealthyPeasant, Flower),
+#   walk(HealthyPeasant, Laboratory),
+#   brew(HealthyPeasant, HealPotion),
+#   walk(HealthyPeasant, Forest),
+#   heal(HealthyPeasant, HurtPeasant)
+version: 1.0
+extensions:
+- Sickness
+- Healing
+- Alchemy
+locations:
+- Forest : forest
+- Laboratory : laboratory
+paths:
+- [Laboratory, Forest]
+characters:
+  HurtPeasant : peasant
+  HealthyPeasant : peasant
+initial:
+- [health, HurtPeasant, Hurt]
+- [item, Forest, null]
+goals:
+- [unharmed, HurtPeasant]
+- [HealthyPeasant, obliged, HurtPeasant]

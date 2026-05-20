@@ -1,0 +1,80 @@
+# This problem imitates Jailbreak narrative planning domain loosely using MicroTales elements 
+name: "Jailbreak"
+version: 1.0
+extensions:
+- Crime
+- Teleportation
+- Theft
+- Violence
+locations:
+- Jail : jail
+- Outside : forest
+paths: 
+- [Jail, Outside]
+characters:
+  Roy : bandit                # Returning protagonist, as a bandit to enable stealing
+  Ernest : bandit             # Returning protagonist, as a bandit to enable stealing
+  Bully : knight              # Returning antagonist, as a knight to enable bare-handed violence
+  Janitor : sorcerer          # Civilian prison staff, unwitting vehicle for escapes
+  Warden : knight             # Prison guard
+initial:
+- [location, Bully, Jail]
+- [criminal, Bully, True]
+- [left, Bully, Coin]                 # Counterpart to cigarettes in original.
+- [location, Roy, Jail]
+- [criminal, Roy, True]
+- [location, Ernest, Jail]
+- [criminal, Ernest, True]
+- [location, Janitor, Jail]
+- [right, Janitor, TeleportPotion]    # Counterpart to air vents in original. The janitor carries it to leave at the end of their shift.
+- [location, Warden, Jail]
+goals:
+- [Roy, rich, Roy]                        # Roy wants the Bully's coin
+- [Roy, at, Roy, Outside]             # Roy wants to escape
+- [Roy, avenged, Roy]                      # Roy wants to kill his enemies
+- [Roy, at, Ernest, Outside]          # Roy wants to help Ernest escape
+- [Roy, avenged, Ernest]                   # Roy wants to kill Ernest's enemies
+- [Ernest, rich, Ernest]                  # Ernest wants the Bully's coin
+- [Ernest, at, Ernest, Outside]       # Ernest wants to escape
+- [Ernest, avenged, Ernest]                # Ernest wants to kill his enemies
+- [Ernest, at, Roy, Outside]          # Ernest wants to help Roy escape
+- [Ernest, avenged, Roy]                   # Ernest wants to kill Roy's enemies
+- [Bully, avenged, Bully]                  # Bully wants to kill enemies
+# Janitor deliberately left without goals
+- [Warden, lawful]                          # Warden wants to stop jailbreaks
+- [disliked, Bully]                         # Story goal: Counterpart to original "Bully threatens Roy/Ernest"
+- [avenged, Roy]                           # Story goal: Death to those who harm Roy
+- [avenged, Ernest]                        # Story goal: Death to those who harm Ernest
+- [lawless]                                 # Story goal: Criminals escape jail
+# Example story: "escape" ending
+# take(Ernest, Coin, Bully)
+# attack(Bully, Ernest)
+# take(Ernest, TeleportPotion, Janitor)
+# teleport(Ernest, Outside)
+#
+# Example story: "revenge" ending
+# take(Roy, Coin, Bully)
+# attack(Bully, Roy)
+# take(Roy, Sword, Warden)
+# attack(Roy, Bully)
+# die(Bully)
+#
+# Example story: the golden ending
+# take(Roy, Coin, Bully)                  # Roy steals the Coin
+# take(Ernest, TeleportPotion, Janitor)   # Ernest plots an escape
+# teleport(Ernest, Outside)               # Ernest escapes
+# release(Ernest, Jail)                   # Ernest tries to free Roy
+# walk(Roy, Outside)                      # Roy escapes
+# walk(Bully, Outside)                    # Bully coming for revenge on Roy
+# attack(Bully, Roy)                      # Bully begins revenge on Roy
+# walk(Warden, Outside)                   # Warden coming to stop the jailbreak
+# arrest(Warden, Bully, Jail)             # Warden sends Bully back to jail
+# attack(Warden, Ernest)                  # Warden tries to execute Ernest
+# take(Roy, Sword, Warden)                # Roy arms himself
+# arrest(Roy, Warden, Jail)               # Roy locks Warden in with Bully
+# attack(Bully, Warden)                   # Bully begins revenge on Warden
+# attack(Bully, Warden)                   # Bully kills Warden in revenge
+# release(Ernest, Jail)                   # Ernest baits Bully
+# walk(Bully, Outside)                    # Bully coming after Roy again
+# attack(Roy, Bully)                      # Roy begins revenge on Bully
+# attack(Roy, Bully)                      # Roy kills Bully in revenge

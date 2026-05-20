@@ -1,0 +1,26 @@
+# Test the ruling goal through marriage.
+# Expected plan:
+#   enthrone(Noble),
+#   walk(Noble, Chapel),
+#   walk(Peasant, Chapel),
+#   marry(Noble, Peasant),
+name: "Test Marriage"
+version: 1.0
+extensions:
+- Monarchy
+- Marriage
+locations:
+- Castle : castle
+- Chapel : chapel
+paths:
+- [Castle, Chapel]
+characters:
+  Noble : noble
+  Peasant : peasant
+initial:
+- [left, Noble, Crown]
+goals:
+- [ruling, Peasant]
+- [Noble, ruling, Noble]
+- [Noble, wed, Noble, Peasant]
+- [Peasant, ruling, Peasant]

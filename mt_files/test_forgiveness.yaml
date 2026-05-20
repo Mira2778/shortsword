@@ -1,0 +1,29 @@
+# Test of forgive action.
+# Need to remove jailbreak to accomplish test.
+# Expected plan: 
+#   release(Cleric, Jail)
+#   walk(Cleric, Jail)
+#   forgive(Cleric, Peasant)
+#   walk(Peasant, Village)
+version: 1.0
+extensions:
+- Crime
+- Forgiveness
+locations:
+- Village : village
+- Jail : jail
+paths:
+- [Village, Jail]
+characters:
+  Peasant : peasant
+  Cleric : cleric
+initial:
+- [location, Peasant, Jail]
+- [criminal, Peasant, True]
+- [locked, Jail, True]
+goals:
+- [Peasant, at, Peasant, Village]
+- [Cleric, lawful]
+- [Cleric, at, Peasant, Village]
+- [at, Peasant, Village]
+- [lawful]

@@ -1,0 +1,39 @@
+# Based on the Fantasy narrative planning domain
+# Roughly a lower bound for "interesting" problem size
+name: "Fantasy"
+version: 1.0
+extensions:
+- Commerce  # Chosen instead of Theft because in original domain, stealing is only from ground/corpses
+- Marriage
+- Monarchy  # Marrying into the monarchy is counterpart to the original's marrying into wealth
+- Violence
+locations:
+- Village : village
+- Chapel : chapel
+- Castle : castle
+- Cave : cave
+paths: # Village connects all locations
+- [Village, Chapel]
+- [Village, Castle]
+- [Village, Cave]
+characters:
+  Talia : peasant
+  Rory : peasant
+  Vince : noble
+  Gargax : knight
+initial:
+- [monarch, Vince]
+- [left, Vince, Crown]
+- [location, Gargax, Cave]
+- [left, Gargax, Null]             # Dragons don't need swords
+- [item, Cave, Coin]               # Gargax's hoard
+goals:
+- [Talia, rich, Talia]           # Talia wants coins
+- [Talia, ruling, Talia]        # Talia wants Vince's status
+- [Talia, wed, Talia, Rory]    # Talia wants to marry for love
+- [Rory, wed, Rory, Talia]     # Rory wants to marry Talia
+- [Vince, wed, Vince, Talia]   # Vince wants to marry Talia
+- [Gargax, disliked, Gargax]       # Gargax wants to bite people
+- [rich, Talia]           # Story goal: Wealth for Talia
+- [ruling, Talia]        # Story goal: Power for Talia
+- [wed, Talia, Rory]    # Story goal: Romance for Talia

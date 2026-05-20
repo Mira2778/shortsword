@@ -1,0 +1,61 @@
+# This problem imitates The Crown loosely, embracing MicroTales elements 
+# over a precise functional match (e.g., the Alchemist uses the Alchemy
+# extension to brew wares instead of starting with them)
+name: "The Crown"
+version: 1.0
+extensions:
+- Alchemy     # For laboratory; allows brew action
+- Crime       # For lawful, jail
+- Monarchy    # For noble, Crown, ruling
+- Sickness    # For sorcerer, CursePotion (analogous to the original poison)
+- Stealth     # For bandit, HidePotion
+- Theft       # For Coin, rich; allows take action
+- Violence    # For knight, Sword; allows attack action
+locations:
+- TownSquare : village
+- AlchemyShop : laboratory
+- Palace : castle
+- Stocks : jail 
+- Wilderness : forest
+paths: # TownSquare connects all locations
+- [TownSquare, AlchemyShop]
+- [TownSquare, Palace]
+- [TownSquare, Stocks]
+- [TownSquare, Wilderness]
+characters:
+  Adventurer : peasant
+  Alchemist : sorcerer
+  Bandit : bandit
+  Guard : knight
+  Heir : noble
+initial:
+# Characters' types put them at their canonical starting locations
+- [left, Adventurer, Coin]
+- [left, Alchemist, CursePotion]
+- [right, Alchemist, HidePotion]
+- [left, Bandit, Sword]
+- [right, Bandit, Crown]
+- [criminal, Bandit, True]
+- [location, Bandit, Wilderness]
+goals:
+- [Adventurer, rich, Adventurer]   # Original narration suggests Adventurer offered bounty
+- [Alchemist, rich, Alchemist]     # Original narration suggests Alchemist is a vendor
+- [Guard, lawful]                  # Original narration suggests Guard upholds law
+- [Guard, ruling, Heir]            # Original narration suggests Guard aids Heir
+# Anyone might become monarch given the opportunity
+- [Adventurer, ruling, Adventurer]          
+- [Alchemist, ruling, Alchemist]          
+- [Bandit, ruling, Bandit]          
+- [Guard, ruling, Guard]          
+- [Heir, ruling, Heir]     
+# The Adventurer might help anyone's ambition
+- [Adventurer, ruling, Alchemist]          
+- [Adventurer, ruling, Bandit]          
+- [Adventurer, ruling, Guard]          
+- [Adventurer, ruling, Heir]     
+# Narrative goal: Who will take the throne?
+- [ruling, Adventurer]          
+- [ruling, Alchemist]          
+- [ruling, Bandit]          
+- [ruling, Guard]          
+- [ruling, Heir]          

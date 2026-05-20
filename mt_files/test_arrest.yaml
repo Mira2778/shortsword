@@ -1,0 +1,26 @@
+# Test the lawless and lawful goals.
+# Expected plan:
+#   take(Bandit, Sword, Knight),
+#   attack(Knight, Bandit),
+#   take(Knight, Sword, Bandit),
+#   arrest(Knight, Bandit, Jail)
+name: "Test Arrest"
+version: 1.0
+extensions:
+- Crime
+- Theft
+- Violence
+locations:
+- Village : village
+- Jail : jail
+paths:
+- [Village, Jail]
+characters:
+  Bandit : bandit
+  Knight : knight
+initial:
+- [location, Bandit, Village]
+goals:
+- [at, Bandit, Jail]
+- [Bandit, lawless]
+- [Knight, lawful]

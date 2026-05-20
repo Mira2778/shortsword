@@ -1,0 +1,16 @@
+# Test of the painfree(self) aspect of Sickness/Violence.
+# Need to remove recover to accomplish test.
+# Expected plan: pickup(Peasant, HealPotion), heal(Peasant, Peasant)
+version: 1.0
+extensions:
+- Violence
+- Healing
+locations:
+- Village : village
+characters:
+  Peasant : peasant
+initial:
+- [health, Peasant, Hurt]
+- [item, Village, HealPotion]
+goals:
+- [unharmed, Peasant]

@@ -1,0 +1,25 @@
+# Test of the drop action.
+# Expected plan:
+#   walk(Peasant, Forest)
+#   drop(Peasant, CharmPotion)
+#   walk(Peasant, Village)
+#   pickup(Peasant, Coin)
+version: 1.0
+extensions:
+- Commerce
+- Enchantment
+locations:
+- Village : village
+- Forest : forest
+paths:
+- [Village, Forest]
+characters:
+  Peasant : peasant
+initial:
+- [left, Peasant, CharmPotion]
+- [right, Peasant, CharmPotion]
+- [item, Forest, CharmPotion]
+- [item, Village, Coin]
+goals:
+- [Peasant, rich, Peasant]
+- [rich, Peasant]

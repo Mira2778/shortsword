@@ -1,0 +1,33 @@
+# Based on the Bribery narrative planning domain
+# Possibly *below* a lower bound for interesting problem size
+name: "Bribery"
+version: 1.0
+extensions:
+- Crime
+- Enchantment
+- Healing
+- Sickness  # Chosen instead of Violence because in original domain, characters cannot attack each other
+- Theft
+locations:
+- City : village
+characters:
+  Hero : knight
+  Villain : noble
+  Victim : sorcerer
+initial:
+- [location, Hero, City]
+- [location, Villain, City]
+- [location, Victim, City]
+- [left, Villain, Sword]           # To work with MicroTales 'charm' rather than 'coerce',
+- [health, Villain, Hurt]          # we need to get a bit tragic.
+- [left, Victim, HealPotion]       # Villain needs a stolen healing potion instead of the original money.
+goals:
+# Implicit: Villain wants to be healed
+- [Hero, obliged, Hero]           # If charmed, Hero wants to heal Villain
+- [Hero, lawful]                   # Hero does not want to break the law
+- [unharmed, Villain]                # Story goal: Villain succeeds
+# Example story based on the narrative planning solution:
+# charm(Villain, Hero)             # Villain manipulates Hero
+# take(Hero, HealPotion, Victim)   # Hero sacrifices their 'lawful' goal not to steal...
+# give(Hero, HealPotion, Villain)  # ...to further their 'obliged' goal to heal people they like
+# heal(Villain, Villain)           # Villainous plot succeeded!

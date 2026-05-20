@@ -1,0 +1,156 @@
+# Not based on an established planning domain; 
+# instead, I created it to cover elements I hadn't used elsewhere (Crafting, cleric) 
+# or used little of elsewhere (Alchemy, Teleportation),
+# and skip those I hadn't written a problem without (Crime and Violence).
+# Comparable to Hamlet in size; not sure how planners will handle it.
+name: "Shadow World"
+version: 1.0
+extensions:
+- Alchemy
+- Commerce
+- Crafting
+- Healing
+- Marriage
+- Monarchy
+- Sickness
+- Teleportation
+- Theft
+- Undead
+locations:
+  # The overworld
+- Home : village
+- Market : market
+- Church : chapel
+- Outskirts : crossroads
+- Ravine : cave
+  # The shadow world
+- ShadowKingdom : castle
+- GreatFoundry : workshop
+- ArcaneSanctum : laboratory
+- DarkForest : forest
+- BlightedLand : graveyard
+paths: 
+# As a grid by first letter of name:
+#    
+#  C  H  M       
+#     O
+#     R
+#  .  .  .
+#     B 
+#     D 
+#  A  S  G
+# 
+# Overworld paths
+- [Home, Market]
+- [Home, Church]
+- [Home, Outskirts]
+- [Outskirts, Ravine]
+# Shadow world paths
+- [ShadowKingdom, GreatFoundry]
+- [ShadowKingdom, ArcaneSanctum]
+- [ShadowKingdom, DarkForest]
+- [DarkForest, BlightedLand]
+characters:
+  # Overworld characters
+  Hero : peasant
+  Mom : peasant
+  Dad : peasant
+  Neighbor : peasant
+  Punk : peasant
+  # Shadow world characters
+  Sprite : cleric
+  Gremlin : merchant
+  Warlock : sorcerer
+  Revenant : noble
+initial:
+- [left, Hero, TeleportPotion]                       # Hero can visit the shadow world
+- [item, Outskirts, TeleportPotion]                  # Hero might have unexpected company on their journey
+- [left, Dad, Flower]
+#
+- [location, Sprite, ShadowKingdom]
+- [relationship, Sprite, Hero, Friend]               # Sprite loves otherworldly visitors
+- [relationship, Sprite, Mom, Friend]
+- [relationship, Sprite, Dad, Friend]
+- [relationship, Sprite, Neighbor, Friend]   
+- [relationship, Sprite, Punk, Friend]
+- [location, Gremlin, GreatFoundry] 
+- [left, Gremlin, Ore]
+- [left, Warlock, Flower]
+- [item, DarkForest, Flower]
+- [location, Revenant, BlightedLand]
+- [health, Revenant, Ghost]
+- [left, Revenant, Crown]
+- [relationship, Revenant, Hero, Enemy]              # Revenant hates otherworldly visitors
+- [relationship, Revenant, Mom, Enemy]
+- [relationship, Revenant, Dad, Enemy]
+- [relationship, Revenant, Neighbor, Enemy]   
+- [relationship, Revenant, Punk, Enemy]
+goals:
+- [Hero, liked, Hero]                                  # Hero wants to make friends
+- [Hero, liked, Punk]                                  # Hero wants Punk to make friends
+- [Hero, wed, Mom, Dad]                           # Hero wants their parents to get back together
+- [Mom, ruling, Mom]                               # Mom yearns for more control over the world
+- [Mom, wed, Mom, Neighbor]                       # Mom is in love with Neighbor
+- [Dad, liked, Dad]                                    # Dad likes to help people
+- [Dad, wed, Dad, Mom]                            # Dad has not gotten over the divorce
+- [Neighbor, rich, Neighbor]                        # Neighbor yearns for riches
+- [Neighbor, wed, Neighbor, Mom]                  # Neighbor is in love with Mom
+- [Punk, disliked, Punk]                              # Punk likes to irk people
+- [Punk, liked, Punk]                                  # ...but deep down, wants friends
+#
+- [Sprite, obliged, Sprite]                          # Sprite wants to heal people
+- [Sprite, liked, Hero]                                # Sprite wants Hero to make friends
+- [Sprite, liked, Punk]                                # Sprite wants Punk to make friends
+- [Gremlin, rich, Gremlin]                          # Gremlin wants coins
+- [Gremlin, obliged, Gremlin]                        # Gremlin can be swayed to help
+- [Warlock, ruling, Warlock]                       # Warlock wants power
+- [Warlock, obliged, Warlock]                        # Warlock can be swayed to help
+- [Warlock, avenged, Warlock]                        # Warlock will retaliate against enemies
+- [Warlock, at, Warlock, ArcaneSanctum]         # Warlock prefers to stay in their sanctum
+#
+- [liked, Hero]                                        # Story goal: Hero helps people
+# Example story compatible with a Sabre-style character model:
+#
+# give(Dad, Flower, Hero)                     # Dad gives Hero a gift
+# walk(Hero, Market)                          # Hero on their way to sell Flower
+# sell(Hero, Flower)                          # Hero exchanges Flower for Coin
+# walk(Hero, Home)                            # Hero on their way to give Punk a more practical gift
+# give(Hero, Coin, Punk)                      # Hero befriends Punk
+# walk(Punk, Outskirts)                       # Punk on their way to get a TeleportPotion
+# pickup(Punk, TeleportPotion)                # Punk has a TeleportPotion
+# craft(Gremlin, Ore, Sword)                  # Gremlin forges a Sword for mischief-making
+# teleport(Punk, GreatFoundry)                # Punk enters the shadow world
+# trade(Punk, Coin, Gremlin, Sword)           # Gremlin gets easy money and leaves the mishief-making to Punk
+# walk(Punk, ShadowKingdom)                   # Punk on their way to harass Warlock
+# walk(Punk, ArcaneSanctum)                   # Punk on their way to harass Warlock
+# brew(Warlock, BanishPotion)                 # Warlock wants Punk to banish Revenant so it drops the Crown 
+# take(Punk, Warlock, BanishPotion)           # Punk accepts the BanishPotion, but angers Warlock
+# walk(Punk, ShadowKingdom)                   # Punk on their way to harass Revenant
+# walk(Punk, DarkForest)                      # Punk on their way to harass Revenant
+# teleport(Hero, ShadowKingdom)               # Hero on their way to do quests
+# walk(Hero, DarkForest)                      # Hero on their way to pick a flower for potions
+# walk(Sprite, DarkForest)                    # Sprite on their way to support Hero
+# walk(Warlock, ShadowKingdom)                # Warlock on their way to get a flower for revenge on Punk
+# pickup(Hero)                                # Hero picks a flower
+# walk(Warlock, DarkForest)                   # Warlock on their way to get a flower for revenge on Punk
+# give(Hero, Flower, Warlock)                 # Hero befriends Warlock
+# walk(Punk, BlightedLand)                    # Punk on their way to harass Revenant
+# walk(Warlock, BlightedLand)                 # Warlock on their way for the crown and revenge on Punk
+# walk(Hero, BlightedLand)                    # Hero has plans for Revenant's crown
+# walk(Sprite, BlightedLand)                  # Sprite on their way to support Hero
+# curse(Revenant, Hero)                       # Revenant wounds Hero
+# banish(Sprite, Revenant)                    # Sprite uses their magic to defeat Revenant
+# brew(Warlock, HealPotion)                   # Warlock abandons hurting Punk to help Hero
+# heal(Warlock, Hero)                         # Warlock repays Hero's likedness
+# loot(Hero, Crown, Revenant)                 # Hero wants to make Dad the shadow king so Mom will remarry him
+# walk(Warlock, DarkForest)                   # Their scheme for the crown foiled, Warlock heads for their sanctum
+# grow(DarkForest)                            # Warlock finds another flower
+# pickup(Warlock)                             # Warlock picks the flower 
+# give(Punk, Hero, BanishPotion)              # Punk befriends Hero
+# walk(Hero, DarkForest)                      # Hero sees that Warlock got the flower
+# brew(Warlock, TeleportPotion)               # Warlock wants to sell Hero a way home
+# trade(Hero, Crown, Warlock, TeleportPotion) # Hero gives up their crown plans for a way back to the overworld
+# teleport(Hero, Market)                      # Hero returns to the overworld
+# sell(Hero, BanishPotion)                    # Hero at least has not come back emptyhanded
+# walk(Hero, Home)                            # Hero on their way to Dad
+# give(Hero, Coin, Dad)                       # Hero could not get Dad married but can at least can give him something

@@ -1,0 +1,27 @@
+# Test of teleport action.
+# Expected plan: 
+#   pickup(Sorcerer, Ore)
+#   teleport(Sorcerer, Workshop)
+#   craft(Sorcerer, Ore, Sword)
+#   walk(Sorcerer, SecretVillage)
+version: 1.0
+extensions:
+- Crafting
+- Teleportation
+- Violence
+locations:
+- Village : village
+- SecretVillage : village
+- Workshop : workshop
+paths:
+- [SecretVillage, Workshop]
+characters:
+  Peasant : peasant
+  Sorcerer : sorcerer
+initial:
+- [location, Peasant, SecretVillage]
+- [item, Village, Ore]
+- [right, Sorcerer, TeleportPotion]
+goals:
+- [Sorcerer, disliked, Sorcerer]
+- [at, Sorcerer, SecretVillage]

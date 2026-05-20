@@ -1,0 +1,35 @@
+name: "Robin Hood"
+version: 1.0
+extensions:
+- Crime       # Adds jail; allows lawful; assault and theft now crimes
+- Marriage    # Adds chapel; allows wed; allows marry action
+- Monarchy    # Adds castle and Crown; allows ruling; enthrone action
+- Theft       # Adds bandit, Coin, and Sword; allows take action
+- Violence    # Adds knight and Sword; allows avenged; attack action
+locations:
+- Sherwood : forest   # Sherwood Forest
+- Nottingham : castle # Nottingham Castle
+- Jail : jail         # The Jail
+- Abbey : chapel      # Fountains Abbey
+paths: # Sherwood Forest connects all locations
+- [Sherwood, Nottingham]
+- [Sherwood, Jail]
+- [Sherwood, Abbey]
+characters:
+ Robin : bandit   # Robin Hood is a bandit
+ John : noble     # Prince John is a noble
+ Sheriff : knight # The Sheriff of Nottingham is a knight
+ Marian : noble   # Maid Marian is a noble
+initial: # Only need to list values if they are not defaults
+- [location, Robin, Sherwood] # Robin starts in Sherwood Forest
+- [right, John, Crown]        # Prince John starts with a crown
+goals:
+- [Robin, rich, Robin]           # Robin wants coins
+- [Robin, wed, Robin, Marian]  # Robin wants to marry Marian
+- [John, ruling, John]          # John wants to be monarch
+- [John, wed, John, Marian]    # John wants to marry Marian
+- [John, avenged, John]           # John wants his enemies dead
+- [Sheriff, ruling, John]       # The Sheriff wants John to be monarch
+- [Sheriff, lawful]                # The Sheriff wants no criminals
+- [Marian, ruling, Marian]      # Marian wants to be monarch
+- [wed, Robin, Marian]         # Story goal: Robin marries Marian

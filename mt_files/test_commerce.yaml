@@ -1,0 +1,27 @@
+# Test of sell action.
+# Need to remove give to accomplish test.
+# Expected plan: 
+#   walk(Peasant, Market)
+#   sell(Peasant, Sword)
+#   trade(Peasant, Coin, Merchant, CharmPotion)
+#   charm(Peasant, Merchant)
+version: 1.0
+extensions:
+- Commerce
+- Enchantment
+- Violence
+locations:
+- Village : village
+- Market : market
+paths:
+- [Village, Market]
+characters:
+  Peasant : peasant
+  Merchant : merchant
+initial:
+- [left, Merchant, CharmPotion]
+- [right, Peasant, Sword]
+goals:
+- [Peasant, liked, Peasant]
+- [Merchant, rich, Merchant]
+- [liked, Peasant]
