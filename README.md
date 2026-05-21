@@ -128,8 +128,8 @@ a type matching the property being initialized.
 ### Macros
 
 Macros are a type of derivable sub-expression that are used to describe
-commonly reoccuring patterns of logic. Macros instruct the problem generator
-to replace every future occurence of the macro's signature with the expression
+commonly reoccurring patterns of logic. Macros instruct the problem generator
+to replace every future occurrence of the macro's signature with the expression
 after the `=`, except with parameters substituted according to the arguments it
 appears with.
 ```
@@ -179,7 +179,7 @@ Functions are used to support this approach.
 Functions are described in a way similar to macros, but the expressions are
 required to numeric-valued. This is because functions are used to derive
 properties that persist past generation to support Sabre's utility
-calculations. (Macros instruct the problem generator to directly subsitute the
+calculations. (Macros instruct the problem generator to directly substitute the
 expression wherever the macro symbol appears, and no macro symbols should
 appear in the final problem.) Only the specific, grounded properties that
 appear in the utility summations are derived from the utility functions and
