@@ -32,7 +32,7 @@ file. By default, for an input file `SOURCE.yaml` the output file will be named
 
 If the input is a directory like `mt_files`, MTtoS will generate problems for
 every file matching the pattern `mt_files/*.yaml` by default (this default
-can be changed with the `--pattern` argument. The default output behavior
+can be changed with the `--pattern` argument). The default output behavior
 remains the same (`mt_files/SOURCE.yaml` will yield `mt_files/mts_SOURCE.txt`).
 
 The default behavior can be changed to avoid polluting the directory of input
